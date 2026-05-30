@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undertale | Información y Lore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="stars-bg"></div>
+
+    <div id="game-window">
+        <header>
+            <h1>UNDERTALE</h1>
+            <p class="subtitle">Creado por Toby Fox (2015)</p>
+        </header>
+
+        <nav class="tab-container">
+            <button class="tab-btn active" onclick="updateContent(event, 'historia')">HISTORIA</button>
+            <button class="tab-btn" onclick="updateContent(event, 'jugabilidad')">COMO JUGAR</button>
+            <button class="tab-btn" onclick="updateContent(event, 'curiosidades')">CURIOSIDADES</button>
+        </nav>
+
+        <div class="dialogue-box">
+            <div id="text-output">* Bienvenido al Subsuelo. Selecciona un tema para obtener información.</div>
+        </div>
+
+        <div class="soul-container">
+            <div class="soul"></div>
+        </div>
+
+        <div class="hud">
+            <span>FRISK LV 1</span>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                HP <div class="hp-bar-bg"><div class="hp-bar-fill"></div></div>
+                <span>20 / 20</span>
+            </div>
+        </div>
+
+        <footer class="action-buttons">
+            <button class="btn-undertale">LUCHAR</button>
+            <button class="btn-undertale">ACTUAR</button>
+            <button class="btn-undertale">OBJETO</button>
+            <button class="btn-undertale">PIEDAD</button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

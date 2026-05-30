@@ -1,0 +1,164 @@
+/* --- VARIABLES Y RESET --- */
+:root {
+    --bg-color: #000;
+    --text-color: #fff;
+    --dt-yellow: #ffff00;
+    --fight-orange: #ff7f27;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Fondo de estrellas animado */
+.stars-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 200%; height: 200%;
+    background: url('https://www.transparenttextures.com/patterns/stardust.png');
+    animation: moveStars 100s linear infinite;
+    z-index: -1;
+    opacity: 0.5;
+}
+
+@keyframes moveStars {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-50%, -50%); }
+}
+
+/* Ventana Principal */
+#game-window {
+    width: 850px;
+    height: 650px;
+    border: 6px solid #fff;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    box-sizing: border-box;
+    box-shadow: 0 0 20px rgba(255,255,255,0.1);
+}
+
+header h1 {
+    font-size: 3.5rem;
+    text-align: center;
+    margin: 0;
+    letter-spacing: 5px;
+    text-shadow: 2px 2px #ff0000, -2px -2px #0000ff;
+}
+
+.subtitle {
+    text-align: center;
+    color: #888;
+    margin-bottom: 30px;
+}
+
+/* Sistema de Pestañas */
+.tab-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    background: none;
+    border: 2px solid transparent;
+    color: #aaa;
+    font-family: inherit;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px 15px;
+    transition: 0.3s;
+}
+
+.tab-btn.active {
+    color: var(--dt-yellow);
+    border-bottom: 2px solid var(--dt-yellow);
+}
+
+/* Caja de Diálogo Animada */
+.dialogue-box {
+    flex-grow: 1;
+    border: 4px solid #fff;
+    padding: 25px;
+    font-size: 1.4rem;
+    line-height: 1.5;
+    background: #000;
+    position: relative;
+    margin-bottom: 30px;
+}
+
+/* El Alma (Corazón) */
+.soul-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.soul {
+    width: 24px;
+    height: 24px;
+    background-color: #ff0000;
+    clip-path: polygon(50% 15%, 65% 0%, 100% 0%, 100% 40%, 50% 95%, 0% 40%, 0% 0%, 35% 0%);
+    animation: heartbeat 0.8s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+/* HUD y Botones Inferiores */
+.hud {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.hp-bar-bg {
+    width: 120px;
+    height: 20px;
+    background: #f00;
+    position: relative;
+}
+
+.hp-bar-fill {
+    width: 100%;
+    height: 100%;
+    background: #ff0;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: space-between;
+}
+
+.btn-undertale {
+    background: transparent;
+    border: 3px solid var(--fight-orange);
+    color: var(--fight-orange);
+    padding: 12px 25px;
+    font-size: 1.3rem;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.1s;
+}
+
+.btn-undertale:hover {
+    color: var(--dt-yellow);
+    border-color: var(--dt-yellow);
+    box-shadow: 0 0 10px rgba(255,255,0,0.5);
+}
